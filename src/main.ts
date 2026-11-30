@@ -39,7 +39,7 @@ app.innerHTML = `
           <button id="levels-btn" type="button">Levels</button>
           <button id="pause-btn" type="button">Pause</button>
           <button id="reset-btn" type="button">Reset</button>
-          <span class="hint">Arrow keys / WASD to move · Space to pause</span>
+          <span class="hint">Arrow keys / WASD to move · P / Space to pause · R to reset</span>
         </footer>
         <p id="best-line" class="best-line" aria-live="polite"></p>
       </section>
@@ -169,10 +169,15 @@ const DIRS: Record<string, Direction> = {
 
 window.addEventListener('keydown', (e) => {
   if (levelSelectEl.hidden === false) return;
-  if (e.key === ' ' || e.key === 'Escape') {
+  if (e.key === ' ' || e.key === 'Escape' || e.key === 'p' || e.key === 'P') {
     e.preventDefault();
     paused = !paused;
     updatePauseBtn();
+    return;
+  }
+  if (e.key === 'r' || e.key === 'R') {
+    e.preventDefault();
+    reset();
     return;
   }
   const dir = DIRS[e.key];
