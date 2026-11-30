@@ -25,3 +25,34 @@ button:hover { background: #2a3644; }
 .touch-pad button { font-size: 1.2rem; padding: 0; }
 .best-line { text-align: center; opacity: 0.75; font-size: 0.85rem; margin: 0.75rem 0 0; }
 @media (hover: hover) and (pointer: fine) { .touch-pad { display: none; } }
+
+/* Editor */
+.editor { max-width: 1100px; margin: 0 auto; padding: 1rem; }
+.editor-toolbar { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: space-between; align-items: center; margin-bottom: 0.75rem; }
+.editor-tools { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.editor-tools button.active { background: #48cae4; color: #101418; border-color: #48cae4; font-weight: 700; }
+.editor-meta { display: flex; gap: 0.6rem; flex-wrap: wrap; font-size: 0.8rem; }
+.editor-meta label { display: flex; flex-direction: column; gap: 0.2rem; opacity: 0.9; }
+.editor-meta input { background: #0a0d10; color: #e8e4d8; border: 1px solid #3a4654; border-radius: 6px; padding: 0.3rem 0.4rem; width: 110px; }
+.editor-body { display: flex; gap: 1rem; align-items: flex-start; flex-wrap: wrap; }
+.editor-canvas-wrap { background: #0a0d10; padding: 0.5rem; border-radius: 12px; border: 1px solid #2a3440; }
+.editor-canvas-wrap canvas { cursor: crosshair; }
+.editor-validation { margin-top: 0.5rem; font-size: 0.8rem; }
+.editor-validation.ok { color: #6ee7a0; }
+.editor-validation.error { color: #ff8a8a; }
+.editor-side { min-width: 280px; flex: 1; background: #161c23; border: 1px solid #2a3440; border-radius: 12px; padding: 1rem; }
+.editor-side h3 { margin: 0.75rem 0 0.4rem; font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.75; }
+.editor-preview-wrap { display: flex; justify-content: center; }
+.editor-preview-controls { display: flex; gap: 0.5rem; margin-top: 0.5rem; }
+.editor-props { font-size: 0.85rem; }
+.prop-row { margin-bottom: 0.4rem; }
+.prop-row label { display: flex; flex-direction: column; gap: 0.2rem; }
+.prop-row input[type=number] { background: #0a0d10; color: #e8e4d8; border: 1px solid #3a4654; border-radius: 6px; padding: 0.3rem; width: 100%; }
+.editor-json { width: 100%; background: #0a0d10; color: #e8e4d8; border: 1px solid #3a4654; border-radius: 8px; padding: 0.5rem; font-family: ui-monospace, monospace; font-size: 0.7rem; }
+.muted { opacity: 0.6; font-size: 0.8rem; }
+.muted.error { color: #ff8a8a; }
+.muted.ok { color: #6ee7a0; }
+.mode-nav { display: flex; gap: 0.5rem; justify-content: center; margin-top: 0.75rem; }
+.mode-nav button.active { background: #48cae4; color: #101418; border-color: #48cae4; font-weight: 700; }
+#editor-view { display: block; }
+#editor-view[hidden] { display: none; }

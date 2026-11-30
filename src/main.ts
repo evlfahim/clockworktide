@@ -3,6 +3,7 @@ import { createGame, step, ENGINE_VERSION, type GameState, type Direction } from
 import { Renderer, renderHud } from './ui/renderer';
 import { demoLevel } from './ui/demoLevel';
 import { loadBest, saveBest } from './ui/storage';
+import { EditorUI } from './ui/editorUI';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 app.innerHTML = `
@@ -10,7 +11,12 @@ app.innerHTML = `
     <header class="app-header">
       <h1>ClockworkTide</h1>
       <p class="subtitle">Gears and tide cycles drive movement · engine v${ENGINE_VERSION}</p>
+      <nav class="mode-nav" aria-label="Mode">
+        <button id="mode-play" type="button" class="active">Play</button>
+        <button id="mode-editor" type="button">Level Editor</button>
+      </nav>
     </header>
+    <section id="game-view">
     <section class="game-shell">
       <div class="canvas-wrap"><canvas id="game-canvas" aria-label="ClockworkTide game board"></canvas></div>
       <aside id="hud" class="hud-panel" aria-live="polite"></aside>
@@ -27,7 +33,30 @@ app.innerHTML = `
       <span class="hint">Arrow keys / WASD to move · Space to pause</span>
     </footer>
     <p id="best-line" class="best-line" aria-live="polite"></p>
+    </section>
+    <section id="editor-view" hidden></section>
   </main>`;
+
+const gameView = document.getElementById('game-view') as HTMLElement;
+const editorView = document.getElementById('editor-view') as HTMLElement;
+let editor: EditorUI | null = null;
+
+function setMode(mode: 'play' | 'editor') {
+  const playBtn = document.getElementById('mode-play')!;
+  const editorBtn = document.getElementById('mode-editor')!;
+  playBtn.classList.toggle('active', mode === 'play');
+  editorBtn.classList.toggle('active', mode === 'editor');
+  if (mode === 'editor') {
+    gameView.hidden = true;
+    editorView.hidden = false;
+    if (!editor) editor = new EditorUI(editorView, demoLevel);
+  } else {
+    editorView.hidden = true;
+    gameView.hidden = false;
+  }
+}
+document.getElementById('mode-play')!.addEventListener('click', () => setMode('play'));
+document.getElementById('mode-editor')!.addEventListener('click', () => setMode('editor'));
 
 const canvas = document.getElementById('game-canvas') as HTMLCanvasElement;
 const hud = document.getElementById('hud')!;
