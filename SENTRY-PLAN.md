@@ -31,7 +31,7 @@ Core logic lives in src/engine (pure functions, no DOM); the UI is a thin shell.
 
 ## Steps
 - [x] 1. Scaffold Vite + TypeScript project with npm, add Vitest, and commit a passing smoke test
-- [ ] 2. Define the level JSON schema (grid, gears, tide gates, goal, par time) and validate it with a schema checker
+- [x] 2. Define the level JSON schema (grid, gears, tide gates, goal, par time) and validate it with a schema checker
 - [ ] 3. Implement the deterministic engine: grid state, gear phase math, tide cycle, movement rules, win/lose detection
 - [ ] 4. Write unit tests for gear phase, tide cycle, movement, and win/lose edge cases
 - [ ] 5. Build the game renderer: canvas grid, animated gears, tide overlay, countdown timer, and score HUD
