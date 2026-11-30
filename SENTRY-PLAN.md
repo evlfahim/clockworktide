@@ -48,7 +48,7 @@ Core logic lives in src/engine (pure functions, no DOM); the UI is a thin shell.
 - [x] 11. Wire the engine as a separate package entry point with a plugin API (createGame, step, render hooks)
 - [x] 12. Run full test suite, add a lint/format check, and verify the build
 - [x] 13. Write the README: how to run locally, how to play, how to edit levels, and how to turn the engine into a plugin
-- [ ] 14. Wire P/R keys (and align footer hint with README) in the keydown handler
+- [x] 14. Wire P/R keys (and align footer hint with README) in the keydown handler
 - [ ] 15. Add touch swipe gestures on the canvas in addition to tap buttons
 - [ ] 16. Add a JSON download button alongside Copy JSON in the editor
 - [ ] 17. Support drag-painting in the level editor and fix the levels.ts/demoLevel.ts doc inaccuracy plus document plugin hook signatures
