@@ -1,4 +1,23 @@
 :root { color-scheme: dark; }
+* { box-sizing: border-box; }
 body { margin: 0; font-family: system-ui, sans-serif; background: #101418; color: #e8e4d8; }
-.app { max-width: 720px; margin: 0 auto; padding: 4rem 1.5rem; text-align: center; }
-h1 { letter-spacing: 0.08em; text-transform: uppercase; }
+.app { max-width: 960px; margin: 0 auto; padding: 1.5rem; }
+.app-header { text-align: center; margin-bottom: 1rem; }
+h1 { letter-spacing: 0.12em; text-transform: uppercase; font-size: 1.8rem; margin: 0; }
+.subtitle { opacity: 0.7; margin: 0.25rem 0 0; font-size: 0.85rem; }
+.game-shell { display: flex; gap: 1rem; align-items: flex-start; justify-content: center; flex-wrap: wrap; }
+.canvas-wrap { background: #0a0d10; padding: 0.5rem; border-radius: 12px; border: 1px solid #2a3440; }
+canvas { display: block; border-radius: 8px; image-rendering: pixelated; }
+.hud-panel { min-width: 200px; background: #161c23; border: 1px solid #2a3440; border-radius: 12px; padding: 1rem; }
+.hud { display: flex; flex-direction: column; gap: 0.5rem; }
+.hud-row { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.95rem; }
+.hud-label { opacity: 0.65; text-transform: uppercase; font-size: 0.7rem; letter-spacing: 0.08em; }
+.hud-value { font-variant-numeric: tabular-nums; font-weight: 600; }
+.hud-value.danger { color: #ff6b6b; }
+.hud-bar { height: 8px; background: #0a0d10; border-radius: 4px; overflow: hidden; }
+.hud-bar-fill { height: 100%; background: linear-gradient(90deg, #48cae4, #ffd166); transition: width 0.1s linear; }
+.app-footer { display: flex; align-items: center; justify-content: center; gap: 1rem; margin-top: 1rem; }
+button { background: #1f2933; color: #e8e4d8; border: 1px solid #3a4654; padding: 0.5rem 1.25rem; border-radius: 8px; cursor: pointer; font-size: 0.9rem; }
+button:hover { background: #2a3644; }
+.hint { opacity: 0.55; font-size: 0.8rem; }
+@media (max-width: 720px) { .game-shell { flex-direction: column; align-items: center; } }

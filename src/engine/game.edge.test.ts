@@ -94,7 +94,6 @@ describe('movement edge cases', () => {
 
 describe('win/lose edge cases', () => {
   it('wins immediately when start equals goal', () => {
-    const lvl: LevelDef = { ...base, width: 1, height: 1, tiles: [['S']] };
     // need goal; use 1x1 with S and G impossible (exactly one each) -> use 2x1
     const lvl2: LevelDef = { ...base, width: 2, height: 1, tiles: [['S', 'G']] };
     let s = createGame(lvl2);
