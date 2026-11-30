@@ -1,13 +1,38 @@
 # ClockworkTide
 
-A browser timing puzzle where gears and tide cycles drive movement. Gears rotate on their own clocks and tide gates open and close on a cycle — you can only move when the machinery allows it, all under a countdown.
+A browser timing puzzle where gears and tide cycles drive movement — gears rotate on their own clocks and tide gates open and close on a cycle, so you can only move when the machinery allows it, all under a countdown.
 
-## Stack
+![Desktop](docs/screenshots/desktop.png)
 
-TypeScript + Vite + Canvas/DOM, plain web app, no paid services.
-Core engine in `src/engine` (pure functions, no DOM); the UI is a thin shell.
+![Mobile](docs/screenshots/mobile.png)
 
-## Quick start
+## Why ClockworkTide?
+
+Generic puzzles are static; ClockworkTide adds real-time pressure and a level editor on top of a deterministic engine.
+
+| Project                        | Static timing | Interactive gameplay | Level editor | Gear/tide mechanics |
+| ------------------------------ | ------------- | -------------------- | ------------ | ------------------- |
+| erlingm/puzzle                 | ✅            | ❌                   | ❌           | ❌                  |
+| jordanjwatkins/america-offline | ❌            | ✅                   | ❌           | ❌                  |
+| tompeel/TimingTrackerTest      | ✅            | ❌                   | ❌           | ❌                  |
+| michelbr84/SudokuChallenge     | ✅            | ❌                   | ❌           | ❌                  |
+| PeanutPiglet/SlimeTiming       | ❌            | ✅                   | ❌           | ❌                  |
+| **ClockworkTide**              | ❌            | ✅                   | ✅           | ✅                  |
+
+## Features
+
+- **Gear-driven movement** — advance only when connected gears are in phase
+- **Tide cycle mechanic** — water level rises/falls on a visible clock; gates open and close on a cycle
+- **Time pressure** — per-level countdown and par time for scoring
+- **Level editor** — drag-and-drop grid painter, gears, tide gates, goal tiles, live preview
+- **Level export/import** — JSON, copy or download, validated on import
+- **Scoring** — time bonus, gear-efficiency bonus, 0–3 star rating
+- **Deterministic engine** — same seed + inputs → same result
+- **Keyboard and touch** — arrows/WASD, swipe, tap buttons, pause/reset
+- **Progression** — levels unlock in order, best times in localStorage
+- **Accessibility** — high-contrast theme and reduced-motion mode
+
+## Install and run
 
 ```bash
 npm install
@@ -16,33 +41,31 @@ npm run dev        # start the dev server
 
 Then open the printed URL. The app boots into the level select screen.
 
-## Commands
+## Tests
 
-- `npm run dev` — start the dev server
-- `npm test` — run the Vitest suite
-- `npm run lint` — ESLint
-- `npm run format:check` / `npm run format` — Prettier check / write
-- `npm run build` — typecheck (`tsc`) and build for production
-- `npm run check` — lint + format check + tests + build (full gate)
+```bash
+npm test           # Vitest suite
+npm run check      # lint + format check + tests + build
+```
 
 ## How to play
 
-- Grid-based puzzle. You start on the `S` tile and must reach the `G` goal tile.
-- **Gears** rotate continuously. Moving onto a gear-controlled tile is only allowed when the gear is in phase (active). Watch the gear animation — it shows the current phase.
-- **Tide gates** block a tile while the tide is up. The gate opens for a fraction of its cycle (`openFraction`); time your move through the window.
-- **Countdown**: each level has a time limit. Reach the goal before it expires to win; otherwise you lose.
-- **Scoring**: time bonus (vs. par time), gear-efficiency bonus, and a 0–3 star rating per level. Best times are stored in `localStorage` and drive level unlocks (levels unlock in order).
-- **Controls**: arrow keys / WASD to move, or swipe on the canvas / tap the on-screen arrows. `P` (or Space) pauses, `R` resets. Pause and reset are also in the footer.
-- **Accessibility**: high-contrast theme and reduced-motion mode are toggled in the header (and respect `prefers-reduced-motion`).
+- Grid-based puzzle. Start on the `S` tile, reach the `G` goal tile.
+- **Gears** rotate continuously; moving onto a gear-controlled tile is only allowed when the gear is in phase.
+- **Tide gates** block a tile while the tide is up; time your move through the open window.
+- **Countdown**: reach the goal before it expires.
+- **Scoring**: time bonus vs. par, gear-efficiency bonus, 0–3 stars. Best times stored in localStorage.
+- **Controls**: arrow keys / WASD, swipe on the canvas, or tap the on-screen arrows. `P` (or Space) pauses, `R` resets.
+- **Accessibility**: high-contrast and reduced-motion toggles in the header.
 
 ## How to edit levels
 
 Open the editor from the level select screen.
 
 - **Tools**: wall, start, goal, gear, tide gate, erase. Click/drag on the grid to paint.
-- **Gears and tide gates** have a period (seconds per rotation/cycle), an initial phase, and (for gates) an `openFraction`. Edit these in the properties panel for the selected entity.
-- **Live preview**: the preview pane shows the level running in real time as you edit.
-- **JSON export/import**: export the current level as JSON (copy/download) and import a JSON level back in. Levels are validated on import — invalid levels report errors instead of loading.
+- **Properties**: gears and tide gates have a period, initial phase, and (for gates) an `openFraction`. Edit in the properties panel.
+- **Live preview**: the preview pane runs the level in real time as you edit.
+- **Export/import**: copy or download the level as JSON; import validates and reports errors.
 
 Level JSON schema (see `src/engine/level.ts`):
 
@@ -65,21 +88,20 @@ Level JSON schema (see `src/engine/level.ts`):
 ```
 
 - `tiles`: row-major grid of `.` (floor), `#` (wall), `S` (start), `G` (goal); must match `width`/`height`.
-- `gears[]` / `tideGates[]`: `period` must be > 0; `phase` in [0, 1); `openFraction` in (0, 1].
+- `gears[]` / `tideGates[]`: `period` > 0; `phase` in [0, 1); `openFraction` in (0, 1].
 - `countdown` and `parTime` must be > 0.
 
 ## Levels
 
 - 8 handcrafted levels (`demoLevel` in `src/ui/demoLevel.ts` plus `level2`–`level8` in `src/ui/levels.ts`) plus 3 seed-generated levels (`src/ui/generator.ts`).
-- The generator is deterministic: `generateLevel(seed)` always produces the same level for a given seed, with a guaranteed-solvable path.
+- The generator is deterministic: `generateLevel(seed)` always produces the same level, with a guaranteed-solvable path.
 
-## Turning the engine into a plugin
+## Plugin API
 
-The engine is framework-free and DOM-free. It is exported as a separate entry point:
+The engine is framework-free and DOM-free, exported as a separate entry point:
 
 ```ts
 import { createPlugin, createGame, step } from 'clockworktide/engine';
-// or directly: import { createPlugin } from './src/engine';
 ```
 
 ### Raw API
@@ -88,13 +110,13 @@ import { createPlugin, createGame, step } from 'clockworktide/engine';
 import { createGame, step, isWin, isLost, remainingTime } from 'clockworktide/engine';
 
 let state = createGame(level);
-state = step(state, { type: 'tick', dt: 1 / 60 }); // advance time
-state = step(state, { type: 'move', dir: 'right' }); // attempt a move
+state = step(state, { type: 'tick', dt: 1 / 60 });
+state = step(state, { type: 'move', dir: 'right' });
 ```
 
 ### Plugin API (`createPlugin`)
 
-`createPlugin(level, hooks)` returns a `PluginGame` with `tick(dt)`, `move(dir)`, `reset()`, `isPlaying()`, `isWon()`, `isLost()`, `remaining()`, and `dispose()`. Hooks (`onFrame`, `onStatusChange`, `onWin`, `onLose`, `onMove`) let a host render or react without the engine touching the DOM. The host drives the loop (rAF/interval).
+`createPlugin(level, hooks)` returns a `PluginGame` with `tick(dt)`, `move(dir)`, `reset()`, `isPlaying()`, `isWon()`, `isLost()`, `remaining()`, and `dispose()`. Hooks let a host render or react without the engine touching the DOM. The host drives the loop (rAF/interval).
 
 ```ts
 import { createPlugin } from 'clockworktide/engine';
@@ -124,7 +146,7 @@ All hooks are optional and receive the latest `GameState` (plus extra args where
 
 `Direction` is `'up' | 'down' | 'left' | 'right'`. `GameState` is the immutable-ish engine state (`status`, `player`, `elapsed`, `moves`, `remaining`, etc.) — read it, don't mutate it.
 
-Because the engine is pure and deterministic (same seed + inputs → same result), it can be embedded in Electron, Obsidian, VS Code webviews, or any other host. The editor and renderer are swappable shells around the same engine.
+Because the engine is pure and deterministic, it can be embedded in Electron, Obsidian, VS Code webviews, or any other host. The editor and renderer are swappable shells around the same engine.
 
 ## Project layout
 
