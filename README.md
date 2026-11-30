@@ -70,7 +70,7 @@ Level JSON schema (see `src/engine/level.ts`):
 
 ## Levels
 
-- 8 handcrafted levels (`src/ui/levels.ts`) plus 3 seed-generated levels (`src/ui/generator.ts`).
+- 8 handcrafted levels (`demoLevel` in `src/ui/demoLevel.ts` plus `level2`–`level8` in `src/ui/levels.ts`) plus 3 seed-generated levels (`src/ui/generator.ts`).
 - The generator is deterministic: `generateLevel(seed)` always produces the same level for a given seed, with a guaranteed-solvable path.
 
 ## Turning the engine into a plugin
@@ -109,6 +109,20 @@ function loop(dt: number) {
   requestAnimationFrame(() => loop(1 / 60));
 }
 ```
+
+### Plugin hook signatures
+
+All hooks are optional and receive the latest `GameState` (plus extra args where noted). They fire synchronously inside `tick()`/`move()`/`reset()`.
+
+| Hook             | Signature                                               | Fires when                                     |
+| ---------------- | ------------------------------------------------------- | ---------------------------------------------- |
+| `onFrame`        | `(state: GameState) => void`                            | After every tick/move/reset                    |
+| `onStatusChange` | `(state: GameState, prev: GameState['status']) => void` | Status changes (e.g. `playing` → `won`/`lost`) |
+| `onWin`          | `(state: GameState) => void`                            | Status becomes `won`                           |
+| `onLose`         | `(state: GameState) => void`                            | Status becomes `lost`                          |
+| `onMove`         | `(state: GameState, dir: Direction) => void`            | A move actually advances the player            |
+
+`Direction` is `'up' | 'down' | 'left' | 'right'`. `GameState` is the immutable-ish engine state (`status`, `player`, `elapsed`, `moves`, `remaining`, etc.) — read it, don't mutate it.
 
 Because the engine is pure and deterministic (same seed + inputs → same result), it can be embedded in Electron, Obsidian, VS Code webviews, or any other host. The editor and renderer are swappable shells around the same engine.
 

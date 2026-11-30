@@ -143,3 +143,36 @@ describe('downloadJson', () => {
     }
   });
 });
+
+describe('drag painting', () => {
+  it('paints walls on and off consistently', async () => {
+    const { paintCell, paintModeFor } = await import('./editor');
+    let lvl = createEditorLevel(6, 4);
+    expect(paintModeFor(lvl, 2, 1, 'wall')).toBe('on');
+    lvl = paintCell(lvl, 2, 1, 'wall', 'on');
+    lvl = paintCell(lvl, 3, 1, 'wall', 'on');
+    expect(lvl.tiles[1][2]).toBe('#');
+    expect(lvl.tiles[1][3]).toBe('#');
+    lvl = paintCell(lvl, 2, 1, 'wall', 'off');
+    expect(lvl.tiles[1][2]).toBe('.');
+  });
+
+  it('paints gears on and off without toggling', async () => {
+    const { paintCell } = await import('./editor');
+    let lvl = createEditorLevel(6, 4);
+    lvl = paintCell(lvl, 2, 1, 'gear', 'on');
+    lvl = paintCell(lvl, 2, 1, 'gear', 'on');
+    expect(lvl.gears).toHaveLength(1);
+    lvl = paintCell(lvl, 2, 1, 'gear', 'off');
+    expect(lvl.gears).toHaveLength(0);
+  });
+
+  it('paintModeFor detects existing wall/gear/tide', async () => {
+    const { paintModeFor, paintCell } = await import('./editor');
+    let lvl = createEditorLevel(6, 4);
+    lvl = paintCell(lvl, 2, 1, 'wall', 'on');
+    expect(paintModeFor(lvl, 2, 1, 'wall')).toBe('off');
+    lvl = paintCell(lvl, 3, 1, 'gear', 'on');
+    expect(paintModeFor(lvl, 3, 1, 'gear')).toBe('off');
+  });
+});

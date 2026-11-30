@@ -434,3 +434,7 @@ html.reduced-motion *::after {
 .editor-export-actions button {
   flex: 1;
 }
+.editor-canvas-wrap canvas {
+  touch-action: none;
+  user-select: none;
+}

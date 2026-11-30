@@ -4,11 +4,12 @@ import { validateLevel } from '../engine';
 import { Renderer } from './renderer';
 import {
   createEditorLevel,
-  applyTool,
   updateGear,
   updateTideGate,
   serializeLevel,
   parseLevel,
+  paintCell,
+  paintModeFor,
   EDITOR_TOOLS,
   type EditorTool,
 } from './editor';
@@ -175,25 +176,51 @@ export class EditorUI {
   }
 
   private bindCanvas() {
-    this.canvas.addEventListener('pointerdown', (e) => {
+    let painting = false;
+    let paintMode: 'on' | 'off' = 'on';
+    let lastCell = '';
+
+    const cellFromEvent = (e: PointerEvent) => {
       const rect = this.canvas.getBoundingClientRect();
       const x = Math.floor((e.clientX - rect.left) / (rect.width / this.level.width));
       const y = Math.floor((e.clientY - rect.top) / (rect.height / this.level.height));
-      if (x < 0 || y < 0 || x >= this.level.width || y >= this.level.height) return;
-      if (this.tool === 'erase') {
-        // erase entity or wall
-        this.level = applyTool(this.level, x, y, 'erase');
-        this.selectedId = null;
-      } else {
-        // check if clicking an existing entity with gear/tide tool toggles it; otherwise apply tool
-        this.level = applyTool(this.level, x, y, this.tool);
-        // select entity if present
-        const g = this.level.gears.find((g) => g.x === x && g.y === y);
-        const t = this.level.tideGates.find((t) => t.x === x && t.y === y);
-        this.selectedId = g?.id ?? t?.id ?? null;
-      }
+      if (x < 0 || y < 0 || x >= this.level.width || y >= this.level.height) return null;
+      return { x, y };
+    };
+
+    const applyAt = (x: number, y: number, mode: 'on' | 'off') => {
+      this.level = paintCell(this.level, x, y, this.tool, mode);
+      const g = this.level.gears.find((g) => g.x === x && g.y === y);
+      const t = this.level.tideGates.find((t) => t.x === x && t.y === y);
+      this.selectedId = g?.id ?? t?.id ?? null;
       this.refresh();
+    };
+
+    this.canvas.addEventListener('pointerdown', (e) => {
+      const cell = cellFromEvent(e);
+      if (!cell) return;
+      e.preventDefault();
+      this.canvas.setPointerCapture(e.pointerId);
+      painting = true;
+      paintMode = paintModeFor(this.level, cell.x, cell.y, this.tool);
+      lastCell = `${cell.x},${cell.y}`;
+      applyAt(cell.x, cell.y, paintMode);
     });
+    this.canvas.addEventListener('pointermove', (e) => {
+      if (!painting) return;
+      const cell = cellFromEvent(e);
+      if (!cell) return;
+      const key = `${cell.x},${cell.y}`;
+      if (key === lastCell) return;
+      lastCell = key;
+      applyAt(cell.x, cell.y, paintMode);
+    });
+    const stop = () => {
+      painting = false;
+    };
+    this.canvas.addEventListener('pointerup', stop);
+    this.canvas.addEventListener('pointercancel', stop);
+    this.canvas.addEventListener('pointerleave', stop);
   }
 
   private bindPreview() {
