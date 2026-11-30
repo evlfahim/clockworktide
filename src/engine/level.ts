@@ -42,9 +42,7 @@ export interface LevelDef {
   seed?: number;
 }
 
-export type ValidationResult =
-  | { ok: true; errors: [] }
-  | { ok: false; errors: string[] };
+export type ValidationResult = { ok: true; errors: [] } | { ok: false; errors: string[] };
 
 const VALID_TILES = new Set(['.', '#', 'S', 'G']);
 

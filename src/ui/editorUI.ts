@@ -205,7 +205,7 @@ export class EditorUI {
     });
     this.root.querySelector('#ed-load')!.addEventListener('click', () => {
       const res = parseLevel(this.importEl.value);
-      if (!res.ok) {
+      if (res.ok !== true) {
         this.importStatusEl.textContent = 'Invalid: ' + res.errors.slice(0, 5).join('; ');
         this.importStatusEl.className = 'muted error';
         return;
