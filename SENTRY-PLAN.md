@@ -50,5 +50,5 @@ Core logic lives in src/engine (pure functions, no DOM); the UI is a thin shell.
 - [x] 13. Write the README: how to run locally, how to play, how to edit levels, and how to turn the engine into a plugin
 - [x] 14. Wire P/R keys (and align footer hint with README) in the keydown handler
 - [x] 15. Add touch swipe gestures on the canvas in addition to tap buttons
-- [ ] 16. Add a JSON download button alongside Copy JSON in the editor
+- [x] 16. Add a JSON download button alongside Copy JSON in the editor
 - [ ] 17. Support drag-painting in the level editor and fix the levels.ts/demoLevel.ts doc inaccuracy plus document plugin hook signatures
