@@ -36,7 +36,11 @@ function clone(level: LevelDef): LevelDef {
   };
 }
 
-function findEntity(level: LevelDef, x: number, y: number): { kind: 'gear' | 'tide'; id: string } | null {
+function findEntity(
+  level: LevelDef,
+  x: number,
+  y: number,
+): { kind: 'gear' | 'tide'; id: string } | null {
   const g = level.gears.find((g) => g.x === x && g.y === y);
   if (g) return { kind: 'gear', id: g.id };
   const t = level.tideGates.find((t) => t.x === x && t.y === y);
@@ -136,13 +140,17 @@ export function applyTool(level: LevelDef, x: number, y: number, tool: EditorToo
 
 export function updateGear(level: LevelDef, id: string, patch: Partial<GearDef>): LevelDef {
   const next = clone(level);
-  next.gears = next.gears.map((g) => (g.id === id ? { ...g, ...patch, id: g.id, x: g.x, y: g.y } : g));
+  next.gears = next.gears.map((g) =>
+    g.id === id ? { ...g, ...patch, id: g.id, x: g.x, y: g.y } : g,
+  );
   return next;
 }
 
 export function updateTideGate(level: LevelDef, id: string, patch: Partial<TideGateDef>): LevelDef {
   const next = clone(level);
-  next.tideGates = next.tideGates.map((g) => (g.id === id ? { ...g, ...patch, id: g.id, x: g.x, y: g.y } : g));
+  next.tideGates = next.tideGates.map((g) =>
+    g.id === id ? { ...g, ...patch, id: g.id, x: g.x, y: g.y } : g,
+  );
   return next;
 }
 
@@ -150,7 +158,9 @@ export function serializeLevel(level: LevelDef): string {
   return JSON.stringify(level, null, 2);
 }
 
-export function parseLevel(json: string): { ok: true; level: LevelDef } | { ok: false; errors: string[] } {
+export function parseLevel(
+  json: string,
+): { ok: true; level: LevelDef } | { ok: false; errors: string[] } {
   let parsed: unknown;
   try {
     parsed = JSON.parse(json);

@@ -62,12 +62,16 @@ function setMode(mode: 'play' | 'editor') {
     gameView.hidden = true;
     editorView.hidden = false;
     if (!editor) editor = new EditorUI(editorView, LEVELS[0]);
-  if (editor) editor.setA11y({ highContrast: a11y.highContrast, reducedMotion: effectiveReducedMotion(a11y) });
+    if (editor)
+      editor.setA11y({
+        highContrast: a11y.highContrast,
+        reducedMotion: effectiveReducedMotion(a11y),
+      });
   } else {
     editorView.hidden = true;
     gameView.hidden = false;
     applyA11yPrefs();
-showLevelSelect();
+    showLevelSelect();
   }
 }
 document.getElementById('mode-play')!.addEventListener('click', () => setMode('play'));
@@ -92,11 +96,13 @@ function applyA11yPrefs() {
 }
 document.getElementById('a11y-contrast')!.addEventListener('click', () => {
   a11y = { ...a11y, highContrast: !a11y.highContrast };
-  saveA11y(a11y); applyA11yPrefs();
+  saveA11y(a11y);
+  applyA11yPrefs();
 });
 document.getElementById('a11y-motion')!.addEventListener('click', () => {
   a11y = { ...a11y, reducedMotion: !a11y.reducedMotion };
-  saveA11y(a11y); applyA11yPrefs();
+  saveA11y(a11y);
+  applyA11yPrefs();
 });
 let levelIndex = 0;
 let state: GameState = createGame(LEVELS[0]);
@@ -147,10 +153,18 @@ function move(dir: Direction) {
 }
 
 const DIRS: Record<string, Direction> = {
-  ArrowUp: 'up', w: 'up', W: 'up',
-  ArrowDown: 'down', s: 'down', S: 'down',
-  ArrowLeft: 'left', a: 'left', A: 'left',
-  ArrowRight: 'right', d: 'right', D: 'right',
+  ArrowUp: 'up',
+  w: 'up',
+  W: 'up',
+  ArrowDown: 'down',
+  s: 'down',
+  S: 'down',
+  ArrowLeft: 'left',
+  a: 'left',
+  A: 'left',
+  ArrowRight: 'right',
+  d: 'right',
+  D: 'right',
 };
 
 window.addEventListener('keydown', (e) => {

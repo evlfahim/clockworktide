@@ -2,12 +2,18 @@ import { describe, it, expect, beforeAll, beforeEach } from 'vitest';
 
 const store = new Map<string, string>();
 beforeAll(() => {
-  (globalThis as any).localStorage = {
+  (globalThis as { localStorage: Storage }).localStorage = {
     getItem: (k: string) => (store.has(k) ? store.get(k)! : null),
-    setItem: (k: string, v: string) => { store.set(k, String(v)); },
-    removeItem: (k: string) => { store.delete(k); },
+    setItem: (k: string, v: string) => {
+      store.set(k, String(v));
+    },
+    removeItem: (k: string) => {
+      store.delete(k);
+    },
     clear: () => store.clear(),
-  };
+    length: 0,
+    key: (i: number) => Array.from(store.keys())[i] ?? null,
+  } as Storage;
 });
 
 import { loadA11y, saveA11y, applyA11y, effectiveReducedMotion } from './a11y';
@@ -18,7 +24,8 @@ function fakeRoot() {
     classList: {
       toggle: (c: string, force?: boolean) => {
         const on = force === undefined ? !classes.has(c) : force;
-        if (on) classes.add(c); else classes.delete(c);
+        if (on) classes.add(c);
+        else classes.delete(c);
       },
       contains: (c: string) => classes.has(c),
     },

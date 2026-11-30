@@ -12,7 +12,8 @@ describe('generator', () => {
   });
 
   it('mulberry32 is deterministic and in [0,1)', () => {
-    const a = mulberry32(7); const b = mulberry32(7);
+    const a = mulberry32(7);
+    const b = mulberry32(7);
     for (let i = 0; i < 100; i++) {
       const v = a();
       expect(v).toBe(b());

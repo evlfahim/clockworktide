@@ -5,6 +5,7 @@
 Task: ClockworkTide: browser timing puzzle where gears and tide cycles control movement; better than generic puzzles by adding time pressure and a level editor #game #web _(idea from Jarvis)_
 
 ## Why it is better than what exists
+
 - erlingm/puzzle: static timing numbers with no interactive gameplay
 - jordanjwatkins/america-offline: rhythm timing but no level editor or gear/tide mechanics
 - tompeel/TimingTrackerTest: test-only timing, no game loop or progression
@@ -12,6 +13,7 @@ Task: ClockworkTide: browser timing puzzle where gears and tide cycles control m
 - PeanutPiglet/SlimeTiming: time-based but no authoring tools or modular core
 
 ## Features
+
 - Gear-driven movement: player advances only when connected gears are in phase
 - Tide cycle mechanic: water level rises/falls on a visible clock, blocking or enabling paths
 - Time pressure: each level has a countdown and a par time for scoring
@@ -24,12 +26,15 @@ Task: ClockworkTide: browser timing puzzle where gears and tide cycles control m
 - Accessibility: high-contrast mode and reduced-motion option
 
 ## Stack
+
 TypeScript + Vite + Canvas/DOM, plain web app, no paid services; core engine in a framework-free module with Vitest tests
 
 ## Becoming a plugin
+
 Core logic lives in src/engine (pure functions, no DOM); the UI is a thin shell. To wrap as a plugin, expose the engine as an ES module/npm package (e.g. clockworktide-engine) and let hosts import createGame(level), step(state, input), and render hooks; the editor and renderer can be swapped for any host (Electron, Obsidian, VS Code webview).
 
 ## Steps
+
 - [x] 1. Scaffold Vite + TypeScript project with npm, add Vitest, and commit a passing smoke test
 - [x] 2. Define the level JSON schema (grid, gears, tide gates, goal, par time) and validate it with a schema checker
 - [x] 3. Implement the deterministic engine: grid state, gear phase math, tide cycle, movement rules, win/lose detection

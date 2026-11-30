@@ -7,7 +7,10 @@ export type Direction = 'up' | 'down' | 'left' | 'right';
 
 export type GameStatus = 'playing' | 'won' | 'lost';
 
-export interface PlayerPos { x: number; y: number }
+export interface PlayerPos {
+  x: number;
+  y: number;
+}
 
 export interface GameState {
   level: LevelDef;
@@ -21,9 +24,7 @@ export interface GameState {
   endedAt: number | null;
 }
 
-export type GameInput =
-  | { type: 'tick'; dt: number }
-  | { type: 'move'; dir: Direction };
+export type GameInput = { type: 'tick'; dt: number } | { type: 'move'; dir: Direction };
 
 const DIRS: Record<Direction, { dx: number; dy: number }> = {
   up: { dx: 0, dy: -1 },

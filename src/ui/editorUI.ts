@@ -3,8 +3,14 @@ import { createGame, step, type GameState, type LevelDef } from '../engine';
 import { validateLevel } from '../engine';
 import { Renderer } from './renderer';
 import {
-  createEditorLevel, applyTool, updateGear, updateTideGate,
-  serializeLevel, parseLevel, EDITOR_TOOLS, type EditorTool,
+  createEditorLevel,
+  applyTool,
+  updateGear,
+  updateTideGate,
+  serializeLevel,
+  parseLevel,
+  EDITOR_TOOLS,
+  type EditorTool,
 } from './editor';
 
 export class EditorUI {
@@ -95,7 +101,12 @@ export class EditorUI {
   private buildToolbar() {
     const tools = this.root.querySelector('.editor-tools')!;
     const labels: Record<EditorTool, string> = {
-      wall: 'Wall', start: 'Start', goal: 'Goal', gear: 'Gear', tide: 'Tide', erase: 'Erase',
+      wall: 'Wall',
+      start: 'Start',
+      goal: 'Goal',
+      gear: 'Gear',
+      tide: 'Tide',
+      erase: 'Erase',
     };
     for (const t of EDITOR_TOOLS) {
       const btn = document.createElement('button');
@@ -106,7 +117,9 @@ export class EditorUI {
       btn.addEventListener('click', () => {
         this.tool = t;
         this.selectedId = null;
-        tools.querySelectorAll('button').forEach((b) => b.classList.toggle('active', b.dataset.tool === t));
+        tools
+          .querySelectorAll('button')
+          .forEach((b) => b.classList.toggle('active', b.dataset.tool === t));
         this.refreshProps();
       });
       tools.appendChild(btn);
@@ -118,12 +131,32 @@ export class EditorUI {
     const id = this.root.querySelector<HTMLInputElement>('#ed-id')!;
     const cd = this.root.querySelector<HTMLInputElement>('#ed-countdown')!;
     const par = this.root.querySelector<HTMLInputElement>('#ed-par')!;
-    name.value = this.level.name; id.value = this.level.id;
-    cd.value = String(this.level.countdown); par.value = String(this.level.parTime);
-    name.addEventListener('input', () => { this.level.name = name.value; this.refresh(); });
-    id.addEventListener('input', () => { this.level.id = id.value; this.refresh(); });
-    cd.addEventListener('input', () => { const v = Number(cd.value); if (v > 0) { this.level.countdown = v; this.refresh(); } });
-    par.addEventListener('input', () => { const v = Number(par.value); if (v > 0) { this.level.parTime = v; this.refresh(); } });
+    name.value = this.level.name;
+    id.value = this.level.id;
+    cd.value = String(this.level.countdown);
+    par.value = String(this.level.parTime);
+    name.addEventListener('input', () => {
+      this.level.name = name.value;
+      this.refresh();
+    });
+    id.addEventListener('input', () => {
+      this.level.id = id.value;
+      this.refresh();
+    });
+    cd.addEventListener('input', () => {
+      const v = Number(cd.value);
+      if (v > 0) {
+        this.level.countdown = v;
+        this.refresh();
+      }
+    });
+    par.addEventListener('input', () => {
+      const v = Number(par.value);
+      if (v > 0) {
+        this.level.parTime = v;
+        this.refresh();
+      }
+    });
   }
 
   private bindCanvas() {
@@ -151,7 +184,9 @@ export class EditorUI {
   private bindPreview() {
     this.root.querySelector('#ed-pause')!.addEventListener('click', () => {
       this.paused = !this.paused;
-      (this.root.querySelector('#ed-pause') as HTMLButtonElement).textContent = this.paused ? 'Resume' : 'Pause';
+      (this.root.querySelector('#ed-pause') as HTMLButtonElement).textContent = this.paused
+        ? 'Resume'
+        : 'Pause';
     });
     this.root.querySelector('#ed-reset')!.addEventListener('click', () => {
       this.previewState = createGame(this.level);
@@ -162,7 +197,11 @@ export class EditorUI {
 
   private bindImportExport() {
     this.root.querySelector('#ed-copy')!.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(this.jsonEl.value); } catch { /* ignore */ }
+      try {
+        await navigator.clipboard.writeText(this.jsonEl.value);
+      } catch {
+        /* ignore */
+      }
     });
     this.root.querySelector('#ed-load')!.addEventListener('click', () => {
       const res = parseLevel(this.importEl.value);
@@ -184,7 +223,9 @@ export class EditorUI {
   private refresh() {
     // keep preview state in sync if level changed structurally
     const valid = validateLevel(this.level);
-    this.validationEl.textContent = valid.ok ? 'Valid level' : 'Errors: ' + valid.errors.slice(0, 6).join('; ');
+    this.validationEl.textContent = valid.ok
+      ? 'Valid level'
+      : 'Errors: ' + valid.errors.slice(0, 6).join('; ');
     this.validationEl.className = 'editor-validation ' + (valid.ok ? 'ok' : 'error');
     this.jsonEl.value = serializeLevel(this.level);
     // refresh meta inputs
@@ -213,15 +254,22 @@ export class EditorUI {
         <div class="prop-row"><label>Period <input id="prop-period" type="number" min="0.1" step="0.1" value="${gear.period}" /></label></div>
         <div class="prop-row"><label>Phase <input id="prop-phase" type="range" min="0" max="0.99" step="0.01" value="${gear.phase ?? 0}" /></label></div>
         <p class="muted">Gear ${gear.id} at (${gear.x}, ${gear.y})</p>`;
-      this.propsEl.querySelector<HTMLInputElement>('#prop-period')!.addEventListener('input', (e) => {
-        const v = Number((e.target as HTMLInputElement).value);
-        if (v > 0) { this.level = updateGear(this.level, gear.id, { period: v }); this.refresh(); }
-      });
-      this.propsEl.querySelector<HTMLInputElement>('#prop-phase')!.addEventListener('input', (e) => {
-        const v = Number((e.target as HTMLInputElement).value);
-        this.level = updateGear(this.level, gear.id, { phase: v });
-        this.refresh();
-      });
+      this.propsEl
+        .querySelector<HTMLInputElement>('#prop-period')!
+        .addEventListener('input', (e) => {
+          const v = Number((e.target as HTMLInputElement).value);
+          if (v > 0) {
+            this.level = updateGear(this.level, gear.id, { period: v });
+            this.refresh();
+          }
+        });
+      this.propsEl
+        .querySelector<HTMLInputElement>('#prop-phase')!
+        .addEventListener('input', (e) => {
+          const v = Number((e.target as HTMLInputElement).value);
+          this.level = updateGear(this.level, gear.id, { phase: v });
+          this.refresh();
+        });
       return;
     }
     const g = gate!;
@@ -232,7 +280,10 @@ export class EditorUI {
       <p class="muted">Tide ${g.id} at (${g.x}, ${g.y})</p>`;
     this.propsEl.querySelector<HTMLInputElement>('#prop-period')!.addEventListener('input', (e) => {
       const v = Number((e.target as HTMLInputElement).value);
-      if (v > 0) { this.level = updateTideGate(this.level, g.id, { period: v }); this.refresh(); }
+      if (v > 0) {
+        this.level = updateTideGate(this.level, g.id, { period: v });
+        this.refresh();
+      }
     });
     this.propsEl.querySelector<HTMLInputElement>('#prop-phase')!.addEventListener('input', (e) => {
       const v = Number((e.target as HTMLInputElement).value);
@@ -251,7 +302,12 @@ export class EditorUI {
       const dt = Math.min(0.1, (now - this.last) / 1000 || 0);
       this.last = now;
       // keep preview state in sync with level edits (structural changes only)
-      const sig = JSON.stringify({ tiles: this.level.tiles, gears: this.level.gears, tideGates: this.level.tideGates, countdown: this.level.countdown });
+      const sig = JSON.stringify({
+        tiles: this.level.tiles,
+        gears: this.level.gears,
+        tideGates: this.level.tideGates,
+        countdown: this.level.countdown,
+      });
       if (this.lastSig !== sig) {
         this.lastSig = sig;
         this.previewState = createGame(this.level);
@@ -267,8 +323,14 @@ export class EditorUI {
   }
 
   setA11y(prefs: { highContrast: boolean; reducedMotion: boolean }) {
-    this.renderer.setOptions({ highContrast: prefs.highContrast, reducedMotion: prefs.reducedMotion });
-    this.previewRenderer.setOptions({ highContrast: prefs.highContrast, reducedMotion: prefs.reducedMotion });
+    this.renderer.setOptions({
+      highContrast: prefs.highContrast,
+      reducedMotion: prefs.reducedMotion,
+    });
+    this.previewRenderer.setOptions({
+      highContrast: prefs.highContrast,
+      reducedMotion: prefs.reducedMotion,
+    });
   }
 
   destroy() {

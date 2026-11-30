@@ -1,9 +1,25 @@
 import { describe, it, expect } from 'vitest';
-import { createGame, step, gearPhase, isGearActive, tideFraction, isGateOpen, remainingTime, type LevelDef } from './index';
+import {
+  createGame,
+  step,
+  gearPhase,
+  isGearActive,
+  tideFraction,
+  isGateOpen,
+  remainingTime,
+  type LevelDef,
+} from './index';
 
 const base: LevelDef = {
-  id: 't', name: 'T', width: 3, height: 1,
-  tiles: [['S', '.', 'G']], gears: [], tideGates: [], countdown: 10, parTime: 5,
+  id: 't',
+  name: 'T',
+  width: 3,
+  height: 1,
+  tiles: [['S', '.', 'G']],
+  gears: [],
+  tideGates: [],
+  countdown: 10,
+  parTime: 5,
 };
 
 describe('gear phase', () => {

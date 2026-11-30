@@ -42,10 +42,9 @@ export interface LevelDef {
   seed?: number;
 }
 
-export interface ValidationResult {
-  ok: boolean;
-  errors: string[];
-}
+export type ValidationResult =
+  | { ok: true; errors: [] }
+  | { ok: false; errors: string[] };
 
 const VALID_TILES = new Set(['.', '#', 'S', 'G']);
 
@@ -55,29 +54,54 @@ function isFiniteNumber(n: unknown): n is number {
 
 function validateGear(g: unknown, index: number, errors: string[]): void {
   const where = `gears[${index}]`;
-  if (typeof g !== 'object' || g === null) { errors.push(`${where}: must be an object`); return; }
+  if (typeof g !== 'object' || g === null) {
+    errors.push(`${where}: must be an object`);
+    return;
+  }
   const gear = g as Record<string, unknown>;
-  if (typeof gear.id !== 'string' || gear.id.length === 0) errors.push(`${where}.id: required non-empty string`);
-  if (!Number.isInteger(gear.x) || (gear.x as number) < 0) errors.push(`${where}.x: required non-negative integer`);
-  if (!Number.isInteger(gear.y) || (gear.y as number) < 0) errors.push(`${where}.y: required non-negative integer`);
-  if (!isFiniteNumber(gear.period) || (gear.period as number) <= 0) errors.push(`${where}.period: required number > 0`);
-  if (gear.phase !== undefined && (!isFiniteNumber(gear.phase) || (gear.phase as number) < 0 || (gear.phase as number) >= 1)) {
+  if (typeof gear.id !== 'string' || gear.id.length === 0)
+    errors.push(`${where}.id: required non-empty string`);
+  if (!Number.isInteger(gear.x) || (gear.x as number) < 0)
+    errors.push(`${where}.x: required non-negative integer`);
+  if (!Number.isInteger(gear.y) || (gear.y as number) < 0)
+    errors.push(`${where}.y: required non-negative integer`);
+  if (!isFiniteNumber(gear.period) || (gear.period as number) <= 0)
+    errors.push(`${where}.period: required number > 0`);
+  if (
+    gear.phase !== undefined &&
+    (!isFiniteNumber(gear.phase) || (gear.phase as number) < 0 || (gear.phase as number) >= 1)
+  ) {
     errors.push(`${where}.phase: must be in [0, 1)`);
   }
 }
 
 function validateTideGate(g: unknown, index: number, errors: string[]): void {
   const where = `tideGates[${index}]`;
-  if (typeof g !== 'object' || g === null) { errors.push(`${where}: must be an object`); return; }
+  if (typeof g !== 'object' || g === null) {
+    errors.push(`${where}: must be an object`);
+    return;
+  }
   const gate = g as Record<string, unknown>;
-  if (typeof gate.id !== 'string' || gate.id.length === 0) errors.push(`${where}.id: required non-empty string`);
-  if (!Number.isInteger(gate.x) || (gate.x as number) < 0) errors.push(`${where}.x: required non-negative integer`);
-  if (!Number.isInteger(gate.y) || (gate.y as number) < 0) errors.push(`${where}.y: required non-negative integer`);
-  if (!isFiniteNumber(gate.period) || (gate.period as number) <= 0) errors.push(`${where}.period: required number > 0`);
-  if (gate.phase !== undefined && (!isFiniteNumber(gate.phase) || (gate.phase as number) < 0 || (gate.phase as number) >= 1)) {
+  if (typeof gate.id !== 'string' || gate.id.length === 0)
+    errors.push(`${where}.id: required non-empty string`);
+  if (!Number.isInteger(gate.x) || (gate.x as number) < 0)
+    errors.push(`${where}.x: required non-negative integer`);
+  if (!Number.isInteger(gate.y) || (gate.y as number) < 0)
+    errors.push(`${where}.y: required non-negative integer`);
+  if (!isFiniteNumber(gate.period) || (gate.period as number) <= 0)
+    errors.push(`${where}.period: required number > 0`);
+  if (
+    gate.phase !== undefined &&
+    (!isFiniteNumber(gate.phase) || (gate.phase as number) < 0 || (gate.phase as number) >= 1)
+  ) {
     errors.push(`${where}.phase: must be in [0, 1)`);
   }
-  if (gate.openFraction !== undefined && (!isFiniteNumber(gate.openFraction) || (gate.openFraction as number) <= 0 || (gate.openFraction as number) > 1)) {
+  if (
+    gate.openFraction !== undefined &&
+    (!isFiniteNumber(gate.openFraction) ||
+      (gate.openFraction as number) <= 0 ||
+      (gate.openFraction as number) > 1)
+  ) {
     errors.push(`${where}.openFraction: must be in (0, 1]`);
   }
 }
@@ -89,32 +113,44 @@ export function validateLevel(input: unknown): ValidationResult {
   }
   const lvl = input as Record<string, unknown>;
 
-  if (typeof lvl.id !== 'string' || lvl.id.length === 0) errors.push('id: required non-empty string');
-  if (typeof lvl.name !== 'string' || lvl.name.length === 0) errors.push('name: required non-empty string');
+  if (typeof lvl.id !== 'string' || lvl.id.length === 0)
+    errors.push('id: required non-empty string');
+  if (typeof lvl.name !== 'string' || lvl.name.length === 0)
+    errors.push('name: required non-empty string');
 
-  if (!Number.isInteger(lvl.width) || (lvl.width as number) < 1) errors.push('width: required integer >= 1');
-  if (!Number.isInteger(lvl.height) || (lvl.height as number) < 1) errors.push('height: required integer >= 1');
+  if (!Number.isInteger(lvl.width) || (lvl.width as number) < 1)
+    errors.push('width: required integer >= 1');
+  if (!Number.isInteger(lvl.height) || (lvl.height as number) < 1)
+    errors.push('height: required integer >= 1');
 
   if (!Array.isArray(lvl.tiles)) {
     errors.push('tiles: required array of rows');
   } else {
     const tiles = lvl.tiles as unknown[];
-    if (tiles.length !== lvl.height) errors.push(`tiles: expected ${lvl.height} rows, got ${tiles.length}`);
+    if (tiles.length !== lvl.height)
+      errors.push(`tiles: expected ${lvl.height} rows, got ${tiles.length}`);
     let startCount = 0;
     let goalCount = 0;
     tiles.forEach((row, y) => {
-      if (!Array.isArray(row)) { errors.push(`tiles[${y}]: must be an array`); return; }
-      if (row.length !== lvl.width) errors.push(`tiles[${y}]: expected ${lvl.width} columns, got ${row.length}`);
+      if (!Array.isArray(row)) {
+        errors.push(`tiles[${y}]: must be an array`);
+        return;
+      }
+      if (row.length !== lvl.width)
+        errors.push(`tiles[${y}]: expected ${lvl.width} columns, got ${row.length}`);
       row.forEach((cell, x) => {
         if (typeof cell !== 'string' || cell.length !== 1 || !VALID_TILES.has(cell)) {
-          errors.push(`tiles[${y}][${x}]: invalid tile ${JSON.stringify(cell)} (expected one of . # S G)`);
+          errors.push(
+            `tiles[${y}][${x}]: invalid tile ${JSON.stringify(cell)} (expected one of . # S G)`,
+          );
           return;
         }
         if (cell === 'S') startCount++;
         if (cell === 'G') goalCount++;
       });
     });
-    if (startCount !== 1) errors.push(`tiles: expected exactly 1 start tile ('S'), got ${startCount}`);
+    if (startCount !== 1)
+      errors.push(`tiles: expected exactly 1 start tile ('S'), got ${startCount}`);
     if (goalCount !== 1) errors.push(`tiles: expected exactly 1 goal tile ('G'), got ${goalCount}`);
   }
 
@@ -124,8 +160,10 @@ export function validateLevel(input: unknown): ValidationResult {
   if (!Array.isArray(lvl.tideGates)) errors.push('tideGates: required array');
   else lvl.tideGates.forEach((g, i) => validateTideGate(g, i, errors));
 
-  if (!isFiniteNumber(lvl.countdown) || (lvl.countdown as number) <= 0) errors.push('countdown: required number > 0');
-  if (!isFiniteNumber(lvl.parTime) || (lvl.parTime as number) <= 0) errors.push('parTime: required number > 0');
+  if (!isFiniteNumber(lvl.countdown) || (lvl.countdown as number) <= 0)
+    errors.push('countdown: required number > 0');
+  if (!isFiniteNumber(lvl.parTime) || (lvl.parTime as number) <= 0)
+    errors.push('parTime: required number > 0');
   if (lvl.seed !== undefined && !isFiniteNumber(lvl.seed)) errors.push('seed: must be a number');
 
   // Cross-field checks (only when basic shape is sound)
@@ -133,8 +171,12 @@ export function validateLevel(input: unknown): ValidationResult {
   const height = lvl.height as number;
   const tiles = Array.isArray(lvl.tiles) ? (lvl.tiles as string[][]) : [];
   const inBounds = (x: unknown, y: unknown) =>
-    Number.isInteger(x) && Number.isInteger(y) && (x as number) >= 0 && (y as number) >= 0 &&
-    (x as number) < width && (y as number) < height;
+    Number.isInteger(x) &&
+    Number.isInteger(y) &&
+    (x as number) >= 0 &&
+    (y as number) >= 0 &&
+    (x as number) < width &&
+    (y as number) < height;
 
   const cellAt = (x: number, y: number): string | undefined => tiles[y]?.[x];
 
@@ -154,10 +196,17 @@ export function validateLevel(input: unknown): ValidationResult {
     if (cell === 'S' || cell === 'G') errors.push(`${kind} "${e.id}": placed on start/goal tile`);
   };
 
-  if (Array.isArray(lvl.gears)) lvl.gears.forEach((g) => { if (typeof g === 'object' && g !== null) checkEntity(g as Record<string, unknown>, 'gear'); });
-  if (Array.isArray(lvl.tideGates)) lvl.tideGates.forEach((g) => { if (typeof g === 'object' && g !== null) checkEntity(g as Record<string, unknown>, 'tideGate'); });
+  if (Array.isArray(lvl.gears))
+    lvl.gears.forEach((g) => {
+      if (typeof g === 'object' && g !== null) checkEntity(g as Record<string, unknown>, 'gear');
+    });
+  if (Array.isArray(lvl.tideGates))
+    lvl.tideGates.forEach((g) => {
+      if (typeof g === 'object' && g !== null)
+        checkEntity(g as Record<string, unknown>, 'tideGate');
+    });
 
-  return { ok: errors.length === 0, errors };
+  return errors.length === 0 ? { ok: true, errors: [] } : { ok: false, errors };
 }
 
 /** Throws if the level is invalid; otherwise returns it typed. */

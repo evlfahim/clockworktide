@@ -5,7 +5,8 @@ import type { LevelDef, GearDef, TideGateDef } from '../engine';
 export function mulberry32(seed: number): () => number {
   let a = seed >>> 0;
   return () => {
-    a |= 0; a = (a + 0x6d2b79f5) | 0;
+    a |= 0;
+    a = (a + 0x6d2b79f5) | 0;
     let t = Math.imul(a ^ (a >>> 15), 1 | a);
     t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
@@ -92,18 +93,28 @@ export function generateLevel(seed: number, opts: GenerateOptions = {}): LevelDe
     while (q.length) {
       const c = q.shift()!;
       if (c.x === goal.x && c.y === goal.y) return true;
-      for (const [dx, dy] of [[1,0],[-1,0],[0,1],[0,-1]]) {
-        const nx = c.x + dx, ny = c.y + dy;
+      for (const [dx, dy] of [
+        [1, 0],
+        [-1, 0],
+        [0, 1],
+        [0, -1],
+      ]) {
+        const nx = c.x + dx,
+          ny = c.y + dy;
         if (nx < 0 || ny < 0 || nx >= width || ny >= height) continue;
         if (tiles[ny][nx] === '#') continue;
         const k = `${nx},${ny}`;
-        if (!seen.has(k)) { seen.add(k); q.push({ x: nx, y: ny }); }
+        if (!seen.has(k)) {
+          seen.add(k);
+          q.push({ x: nx, y: ny });
+        }
       }
     }
     return false;
   };
   if (!reachable()) {
-    let x = start.x, y = start.y;
+    let x = start.x,
+      y = start.y;
     while (x !== goal.x || y !== goal.y) {
       if (x !== goal.x) x += Math.sign(goal.x - x);
       else y += Math.sign(goal.y - y);

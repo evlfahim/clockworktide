@@ -1,13 +1,31 @@
 import { describe, it, expect } from 'vitest';
 import {
-  createGame, step, gearPhase, isGearActive, tideFraction, isGateOpen,
-  remainingTime, isWin, isLost, blockedReason, canMoveTo, findStart, findGoal,
+  createGame,
+  step,
+  gearPhase,
+  isGearActive,
+  tideFraction,
+  isGateOpen,
+  remainingTime,
+  isWin,
+  isLost,
+  blockedReason,
+  canMoveTo,
+  findStart,
+  findGoal,
   type LevelDef,
 } from './index';
 
 const base: LevelDef = {
-  id: 't', name: 'T', width: 3, height: 1,
-  tiles: [['S', '.', 'G']], gears: [], tideGates: [], countdown: 10, parTime: 5,
+  id: 't',
+  name: 'T',
+  width: 3,
+  height: 1,
+  tiles: [['S', '.', 'G']],
+  gears: [],
+  tideGates: [],
+  countdown: 10,
+  parTime: 5,
 };
 
 describe('gear phase edge cases', () => {
@@ -64,7 +82,10 @@ describe('movement edge cases', () => {
     expect(s.player).toEqual({ x: 0, y: 0 });
   });
   it('blocks on closed tide gate', () => {
-    const lvl: LevelDef = { ...base, tideGates: [{ id: 't', x: 1, y: 0, period: 2, openFraction: 0.25 }] };
+    const lvl: LevelDef = {
+      ...base,
+      tideGates: [{ id: 't', x: 1, y: 0, period: 2, openFraction: 0.25 }],
+    };
     let s = createGame(lvl);
     s = step(s, { type: 'tick', dt: 1.5 }); // fraction 0.75 -> closed
     expect(blockedReason(s, 1, 0)).toBe('tide gate closed');
@@ -72,7 +93,10 @@ describe('movement edge cases', () => {
     expect(s.player).toEqual({ x: 0, y: 0 });
   });
   it('allows move through open gate', () => {
-    const lvl: LevelDef = { ...base, tideGates: [{ id: 't', x: 1, y: 0, period: 2, openFraction: 0.75 }] };
+    const lvl: LevelDef = {
+      ...base,
+      tideGates: [{ id: 't', x: 1, y: 0, period: 2, openFraction: 0.75 }],
+    };
     let s = createGame(lvl);
     s = step(s, { type: 'move', dir: 'right' });
     expect(s.player).toEqual({ x: 1, y: 0 });

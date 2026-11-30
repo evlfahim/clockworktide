@@ -3,9 +3,15 @@ import { createPlugin, createGame, step, ENGINE_VERSION } from './index';
 import type { LevelDef } from './level';
 
 const level: LevelDef = {
-  id: 'p1', name: 'Plugin Test', width: 3, height: 1,
+  id: 'p1',
+  name: 'Plugin Test',
+  width: 3,
+  height: 1,
   tiles: [['S', '.', 'G']],
-  gears: [], tideGates: [], countdown: 10, parTime: 5,
+  gears: [],
+  tideGates: [],
+  countdown: 10,
+  parTime: 5,
 };
 
 describe('plugin API', () => {
@@ -16,7 +22,9 @@ describe('plugin API', () => {
   });
 
   it('createPlugin ticks and moves with hooks', () => {
-    const onFrame = vi.fn(); const onMove = vi.fn(); const onWin = vi.fn();
+    const onFrame = vi.fn();
+    const onMove = vi.fn();
+    const onWin = vi.fn();
     const game = createPlugin(level, { onFrame, onMove, onWin });
     game.tick(1);
     game.move('right');
@@ -30,7 +38,8 @@ describe('plugin API', () => {
 
   it('reset restores initial state', () => {
     const game = createPlugin(level);
-    game.tick(2); game.move('right');
+    game.tick(2);
+    game.move('right');
     game.reset();
     expect(game.state.elapsed).toBe(0);
     expect(game.state.player).toEqual({ x: 0, y: 0 });

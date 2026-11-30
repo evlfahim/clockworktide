@@ -1,5 +1,12 @@
 // Canvas renderer for ClockworkTide.
-import { isGearActive, isGateOpen, gearPhase, tideFraction, remainingTime, type GameState } from '../engine';
+import {
+  isGearActive,
+  isGateOpen,
+  gearPhase,
+  tideFraction,
+  remainingTime,
+  type GameState,
+} from '../engine';
 import { computeScore } from './score';
 
 export interface RenderOptions {
@@ -10,14 +17,32 @@ export interface RenderOptions {
 
 const THEME = {
   normal: {
-    bg: '#101418', tile: '#1b232c', wall: '#3a4654', start: '#2c4a3a', goal: '#4a3a2c',
-    player: '#ffd166', gear: '#8ecae6', gearInactive: '#3d5a6b', gateOpen: '#48cae4', gateClosed: '#1d3557',
-    tide: 'rgba(72, 202, 228, 0.35)', text: '#e8e4d8',
+    bg: '#101418',
+    tile: '#1b232c',
+    wall: '#3a4654',
+    start: '#2c4a3a',
+    goal: '#4a3a2c',
+    player: '#ffd166',
+    gear: '#8ecae6',
+    gearInactive: '#3d5a6b',
+    gateOpen: '#48cae4',
+    gateClosed: '#1d3557',
+    tide: 'rgba(72, 202, 228, 0.35)',
+    text: '#e8e4d8',
   },
   contrast: {
-    bg: '#000000', tile: '#1a1a1a', wall: '#ffffff', start: '#00ff88', goal: '#ffaa00',
-    player: '#ffff00', gear: '#00ffff', gearInactive: '#555555', gateOpen: '#00ffff', gateClosed: '#222222',
-    tide: 'rgba(0, 255, 255, 0.45)', text: '#ffffff',
+    bg: '#000000',
+    tile: '#1a1a1a',
+    wall: '#ffffff',
+    start: '#00ff88',
+    goal: '#ffaa00',
+    player: '#ffff00',
+    gear: '#00ffff',
+    gearInactive: '#555555',
+    gateOpen: '#00ffff',
+    gateClosed: '#222222',
+    tide: 'rgba(0, 255, 255, 0.45)',
+    text: '#ffffff',
   },
 };
 
@@ -32,7 +57,11 @@ export class Renderer {
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error('2d context unavailable');
     this.ctx = ctx;
-    this.opts = { cellSize: opts.cellSize ?? 56, highContrast: opts.highContrast ?? false, reducedMotion: opts.reducedMotion ?? false };
+    this.opts = {
+      cellSize: opts.cellSize ?? 56,
+      highContrast: opts.highContrast ?? false,
+      reducedMotion: opts.reducedMotion ?? false,
+    };
     this.cellSize = this.opts.cellSize;
   }
 
@@ -63,8 +92,16 @@ export class Renderer {
     for (let y = 0; y < level.height; y++) {
       for (let x = 0; x < level.width; x++) {
         const cell = level.tiles[y][x];
-        const px = x * cs, py = y * cs;
-        ctx.fillStyle = cell === '#' ? theme.wall : cell === 'S' ? theme.start : cell === 'G' ? theme.goal : theme.tile;
+        const px = x * cs,
+          py = y * cs;
+        ctx.fillStyle =
+          cell === '#'
+            ? theme.wall
+            : cell === 'S'
+              ? theme.start
+              : cell === 'G'
+                ? theme.goal
+                : theme.tile;
         ctx.fillRect(px + 1, py + 1, cs - 2, cs - 2);
         if (cell === 'G') this.drawGoal(px, py, cs, theme);
         if (cell === 'S') this.drawStart(px, py, cs, theme);
@@ -75,7 +112,8 @@ export class Renderer {
     for (const gate of level.tideGates) {
       const open = isGateOpen(gate, state.elapsed);
       const frac = tideFraction(gate, state.elapsed);
-      const px = gate.x * cs, py = gate.y * cs;
+      const px = gate.x * cs,
+        py = gate.y * cs;
       const waterH = open ? cs * (0.35 + 0.3 * Math.sin(frac * Math.PI * 2)) : cs * 0.9;
       ctx.fillStyle = open ? theme.tide : 'rgba(0,0,0,0.35)';
       ctx.fillRect(px + 2, py + cs - waterH, cs - 4, waterH - 2);
@@ -90,7 +128,9 @@ export class Renderer {
     for (const gear of level.gears) {
       const active = isGearActive(gear, state.elapsed);
       const phase = gearPhase(gear, state.elapsed);
-      const angle = this.opts.reducedMotion ? phase * Math.PI * 2 : (nowMs / 1000 / gear.period) * Math.PI * 2;
+      const angle = this.opts.reducedMotion
+        ? phase * Math.PI * 2
+        : (nowMs / 1000 / gear.period) * Math.PI * 2;
       this.drawGear(gear.x * cs + cs / 2, gear.y * cs + cs / 2, cs * 0.32, angle, active, theme);
     }
 
@@ -106,7 +146,14 @@ export class Renderer {
     ctx.stroke();
   }
 
-  private drawGear(cx: number, cy: number, r: number, angle: number, active: boolean, theme: typeof THEME.normal) {
+  private drawGear(
+    cx: number,
+    cy: number,
+    r: number,
+    angle: number,
+    active: boolean,
+    theme: typeof THEME.normal,
+  ) {
     const ctx = this.ctx;
     ctx.save();
     ctx.translate(cx, cy);

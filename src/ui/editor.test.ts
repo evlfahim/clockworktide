@@ -1,5 +1,12 @@
 import { describe, it, expect } from 'vitest';
-import { createEditorLevel, applyTool, updateGear, updateTideGate, serializeLevel, parseLevel } from './editor';
+import {
+  createEditorLevel,
+  applyTool,
+  updateGear,
+  updateTideGate,
+  serializeLevel,
+  parseLevel,
+} from './editor';
 import { validateLevel } from '../engine';
 
 describe('editor logic', () => {

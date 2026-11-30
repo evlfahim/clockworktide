@@ -3,8 +3,15 @@ import { createGame, step, type LevelDef } from '../engine';
 import { computeScore, parMoves } from './score';
 
 const lvl: LevelDef = {
-  id: 's', name: 'S', width: 3, height: 1,
-  tiles: [['S', '.', 'G']], gears: [], tideGates: [], countdown: 10, parTime: 5,
+  id: 's',
+  name: 'S',
+  width: 3,
+  height: 1,
+  tiles: [['S', '.', 'G']],
+  gears: [],
+  tideGates: [],
+  countdown: 10,
+  parTime: 5,
 };
 
 describe('score', () => {

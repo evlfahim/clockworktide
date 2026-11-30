@@ -15,7 +15,9 @@ const KEY_PREFIX = 'clockworktide:best:';
 function storage(): Storage | null {
   try {
     if (typeof localStorage !== 'undefined') return localStorage;
-  } catch { /* ignore */ }
+  } catch {
+    /* ignore */
+  }
   return null;
 }
 
@@ -48,12 +50,18 @@ export function saveBest(state: GameState): BestRecord | null {
   };
   try {
     s.setItem(KEY_PREFIX + state.level.id, JSON.stringify(record));
-  } catch { /* ignore quota errors */ }
+  } catch {
+    /* ignore quota errors */
+  }
   return record;
 }
 
 export function clearBest(levelId: string): void {
   const s = storage();
   if (!s) return;
-  try { s.removeItem(KEY_PREFIX + levelId); } catch { /* ignore */ }
+  try {
+    s.removeItem(KEY_PREFIX + levelId);
+  } catch {
+    /* ignore */
+  }
 }

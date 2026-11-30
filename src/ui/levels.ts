@@ -20,9 +20,7 @@ export const level2: LevelDef = {
     { id: 'g1', x: 2, y: 1, period: 2.5, phase: 0 },
     { id: 'g2', x: 4, y: 2, period: 3.1, phase: 0.4 },
   ],
-  tideGates: [
-    { id: 't1', x: 5, y: 0, period: 3, openFraction: 0.5 },
-  ],
+  tideGates: [{ id: 't1', x: 5, y: 0, period: 3, openFraction: 0.5 }],
   countdown: 30,
   parTime: 12,
   seed: 2,
@@ -40,12 +38,8 @@ export const level3: LevelDef = {
     ['.', '#', '#', '.', '#', '#', '.', '.'],
     ['.', '.', '.', '.', '.', '.', '.', '.'],
   ],
-  gears: [
-    { id: 'g1', x: 3, y: 1, period: 2.2, phase: 0 },
-  ],
-  tideGates: [
-    { id: 't1', x: 4, y: 0, period: 3.5, openFraction: 0.5 },
-  ],
+  gears: [{ id: 'g1', x: 3, y: 1, period: 2.2, phase: 0 }],
+  tideGates: [{ id: 't1', x: 4, y: 0, period: 3.5, openFraction: 0.5 }],
   countdown: 35,
   parTime: 14,
   seed: 3,
@@ -68,14 +62,11 @@ export const level4: LevelDef = {
     { id: 'g1', x: 2, y: 1, period: 2.2, phase: 0 },
     { id: 'g2', x: 5, y: 1, period: 3.0, phase: 0.3 },
   ],
-  tideGates: [
-    { id: 't1', x: 6, y: 0, period: 4, openFraction: 0.6 },
-  ],
+  tideGates: [{ id: 't1', x: 6, y: 0, period: 4, openFraction: 0.6 }],
   countdown: 40,
   parTime: 16,
   seed: 4,
 };
-
 
 export function getLevel(index: number): LevelDef {
   const lvl = LEVELS[index];
@@ -114,9 +105,7 @@ export const level5: LevelDef = {
     { id: 'g2', x: 4, y: 3, period: 2.8, phase: 0.2 },
     { id: 'g3', x: 7, y: 2, period: 3.4, phase: 0.5 },
   ],
-  tideGates: [
-    { id: 't1', x: 5, y: 0, period: 3.2, openFraction: 0.5 },
-  ],
+  tideGates: [{ id: 't1', x: 5, y: 0, period: 3.2, openFraction: 0.5 }],
   countdown: 45,
   parTime: 18,
   seed: 5,
@@ -206,4 +195,14 @@ export const level8: LevelDef = {
 
 const generatedLevels: LevelDef[] = [101, 102, 103].map((seed) => generateLevel(seed));
 
-export const LEVELS: LevelDef[] = [demoLevel, level2, level3, level4, level5, level6, level7, level8, ...generatedLevels];
+export const LEVELS: LevelDef[] = [
+  demoLevel,
+  level2,
+  level3,
+  level4,
+  level5,
+  level6,
+  level7,
+  level8,
+  ...generatedLevels,
+];

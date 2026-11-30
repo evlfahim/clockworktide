@@ -14,8 +14,10 @@ export function loadA11y(): A11yPrefs {
     if (!raw) return defaults;
     const parsed = JSON.parse(raw) as Partial<A11yPrefs>;
     return {
-      highContrast: typeof parsed.highContrast === 'boolean' ? parsed.highContrast : defaults.highContrast,
-      reducedMotion: typeof parsed.reducedMotion === 'boolean' ? parsed.reducedMotion : defaults.reducedMotion,
+      highContrast:
+        typeof parsed.highContrast === 'boolean' ? parsed.highContrast : defaults.highContrast,
+      reducedMotion:
+        typeof parsed.reducedMotion === 'boolean' ? parsed.reducedMotion : defaults.reducedMotion,
     };
   } catch {
     return defaults;
@@ -25,13 +27,18 @@ export function loadA11y(): A11yPrefs {
 export function saveA11y(prefs: A11yPrefs): void {
   try {
     if (typeof localStorage !== 'undefined') localStorage.setItem(KEY, JSON.stringify(prefs));
-  } catch { /* ignore */ }
+  } catch {
+    /* ignore */
+  }
 }
 
 export function systemReducedMotion(): boolean {
   try {
-    return typeof window !== 'undefined' && typeof window.matchMedia === 'function'
-      && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    return (
+      typeof window !== 'undefined' &&
+      typeof window.matchMedia === 'function' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    );
   } catch {
     return false;
   }

@@ -3,20 +3,33 @@ import { describe, it, expect, beforeEach, beforeAll } from 'vitest';
 // Minimal in-memory localStorage stub (node env has none).
 const store = new Map<string, string>();
 beforeAll(() => {
-  (globalThis as any).localStorage = {
+  (globalThis as { localStorage: Storage }).localStorage = {
     getItem: (k: string) => (store.has(k) ? store.get(k)! : null),
-    setItem: (k: string, v: string) => { store.set(k, String(v)); },
-    removeItem: (k: string) => { store.delete(k); },
+    setItem: (k: string, v: string) => {
+      store.set(k, String(v));
+    },
+    removeItem: (k: string) => {
+      store.delete(k);
+    },
     clear: () => store.clear(),
-  };
+    length: 0,
+    key: (i: number) => Array.from(store.keys())[i] ?? null,
+  } as Storage;
 });
 import { createGame, type LevelDef } from '../engine';
 import { loadBest, saveBest, clearBest } from './storage';
 
 const level: LevelDef = {
-  id: 'test-1', name: 'T', width: 3, height: 1,
+  id: 'test-1',
+  name: 'T',
+  width: 3,
+  height: 1,
   tiles: [['S', '.', 'G']],
-  gears: [], tideGates: [], countdown: 10, parTime: 5, seed: 1,
+  gears: [],
+  tideGates: [],
+  countdown: 10,
+  parTime: 5,
+  seed: 1,
 };
 
 function freshState() {

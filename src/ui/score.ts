@@ -18,12 +18,9 @@ export function parMoves(state: GameState): number {
 export function computeScore(state: GameState): ScoreBreakdown {
   const lvl = state.level;
   const pm = parMoves(state);
-  const timeBonus = state.status === 'won'
-    ? Math.max(0, Math.round((lvl.parTime - state.elapsed) * 10))
-    : 0;
-  const efficiencyBonus = state.status === 'won'
-    ? Math.max(0, (pm * 2 - state.moves) * 5)
-    : 0;
+  const timeBonus =
+    state.status === 'won' ? Math.max(0, Math.round((lvl.parTime - state.elapsed) * 10)) : 0;
+  const efficiencyBonus = state.status === 'won' ? Math.max(0, (pm * 2 - state.moves) * 5) : 0;
   const total = timeBonus + efficiencyBonus;
   let stars = 0;
   if (state.status === 'won') {

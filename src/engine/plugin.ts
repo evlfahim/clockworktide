@@ -14,7 +14,13 @@ import {
 } from './game';
 import type { LevelDef } from './level';
 
-export { createGame as createGameCore, step as stepCore, isWin, isLost, remainingTime } from './game';
+export {
+  createGame as createGameCore,
+  step as stepCore,
+  isWin,
+  isLost,
+  remainingTime,
+} from './game';
 export type { GameState, GameInput, Direction };
 export type { LevelDef };
 
