@@ -40,6 +40,6 @@ Core logic lives in src/engine (pure functions, no DOM); the UI is a thin shell.
 - [x] 8. Add level progression and star ratings with a level select screen
 - [x] 9. Add accessibility options: high-contrast theme and reduced-motion mode
 - [x] 10. Add a demo level set (5-8 handcrafted levels) and a seed-based generator for extra levels
-- [ ] 11. Wire the engine as a separate package entry point with a plugin API (createGame, step, render hooks)
+- [x] 11. Wire the engine as a separate package entry point with a plugin API (createGame, step, render hooks)
 - [ ] 12. Run full test suite, add a lint/format check, and verify the build
 - [ ] 13. Write the README: how to run locally, how to play, how to edit levels, and how to turn the engine into a plugin
