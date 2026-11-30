@@ -69,3 +69,21 @@ button:hover { background: #2a3644; }
 .level-name { font-weight: 600; }
 .level-meta { font-size: 0.75rem; opacity: 0.65; }
 .level-stars { font-size: 1.1rem; letter-spacing: 0.1em; color: #ffd166; }
+
+.a11y-controls { display: flex; gap: 0.5rem; justify-content: center; margin-top: 0.5rem; }
+.a11y-controls button { font-size: 0.8rem; padding: 0.35rem 0.75rem; opacity: 0.85; }
+.a11y-controls button.active { background: #2a3644; border-color: #ffd166; color: #ffd166; opacity: 1; }
+
+html.high-contrast body { background: #000; color: #fff; }
+html.high-contrast .canvas-wrap, html.high-contrast .hud-panel, html.high-contrast .editor-side, html.high-contrast .editor-toolbar, html.high-contrast .editor-validation { background: #000; border-color: #fff; color: #fff; }
+html.high-contrast button { background: #000; color: #fff; border-color: #fff; }
+html.high-contrast button:hover, html.high-contrast button.active { background: #fff; color: #000; }
+html.high-contrast .hud-label, html.high-contrast .hint, html.high-contrast .subtitle, html.high-contrast .best-line { color: #fff; opacity: 1; }
+html.high-contrast .hud-bar { background: #222; border: 1px solid #fff; }
+html.high-contrast .hud-bar-fill { background: #00ffff; }
+html.high-contrast .level-card, html.high-contrast .level-item { border-color: #fff; }
+
+html.reduced-motion *, html.reduced-motion *::before, html.reduced-motion *::after {
+  animation-duration: 0.001ms !important;
+  transition-duration: 0.001ms !important;
+}

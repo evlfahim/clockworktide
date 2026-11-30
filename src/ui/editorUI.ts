@@ -266,6 +266,11 @@ export class EditorUI {
     this.raf = requestAnimationFrame(loop);
   }
 
+  setA11y(prefs: { highContrast: boolean; reducedMotion: boolean }) {
+    this.renderer.setOptions({ highContrast: prefs.highContrast, reducedMotion: prefs.reducedMotion });
+    this.previewRenderer.setOptions({ highContrast: prefs.highContrast, reducedMotion: prefs.reducedMotion });
+  }
+
   destroy() {
     cancelAnimationFrame(this.raf);
   }

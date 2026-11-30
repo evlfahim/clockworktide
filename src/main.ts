@@ -5,6 +5,7 @@ import { loadBest, saveBest } from './ui/storage';
 import { EditorUI } from './ui/editorUI';
 import { LEVELS, getLevel } from './ui/levels';
 import { renderLevelSelect } from './ui/levelSelect';
+import { loadA11y, saveA11y, applyA11y, effectiveReducedMotion, type A11yPrefs } from './ui/a11y';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
 app.innerHTML = `
@@ -16,6 +17,10 @@ app.innerHTML = `
         <button id="mode-play" type="button" class="active">Play</button>
         <button id="mode-editor" type="button">Level Editor</button>
       </nav>
+      <div class="a11y-controls" role="group" aria-label="Accessibility">
+        <button id="a11y-contrast" type="button" aria-pressed="false">High contrast</button>
+        <button id="a11y-motion" type="button" aria-pressed="false">Reduced motion</button>
+      </div>
     </header>
     <section id="game-view">
       <section id="level-select" aria-label="Level select"></section>
@@ -57,10 +62,12 @@ function setMode(mode: 'play' | 'editor') {
     gameView.hidden = true;
     editorView.hidden = false;
     if (!editor) editor = new EditorUI(editorView, LEVELS[0]);
+  if (editor) editor.setA11y({ highContrast: a11y.highContrast, reducedMotion: effectiveReducedMotion(a11y) });
   } else {
     editorView.hidden = true;
     gameView.hidden = false;
-    showLevelSelect();
+    applyA11yPrefs();
+showLevelSelect();
   }
 }
 document.getElementById('mode-play')!.addEventListener('click', () => setMode('play'));
@@ -70,6 +77,27 @@ const canvas = document.getElementById('game-canvas') as HTMLCanvasElement;
 const hud = document.getElementById('hud')!;
 const bestLine = document.getElementById('best-line')!;
 const renderer = new Renderer(canvas);
+let a11y: A11yPrefs = loadA11y();
+function applyA11yPrefs() {
+  const eff = { ...a11y, reducedMotion: effectiveReducedMotion(a11y) };
+  applyA11y(a11y);
+  renderer.setOptions({ highContrast: a11y.highContrast, reducedMotion: eff.reducedMotion });
+  if (editor) editor.setA11y({ highContrast: a11y.highContrast, reducedMotion: eff.reducedMotion });
+  const cBtn = document.getElementById('a11y-contrast')!;
+  const mBtn = document.getElementById('a11y-motion')!;
+  cBtn.setAttribute('aria-pressed', String(a11y.highContrast));
+  mBtn.setAttribute('aria-pressed', String(a11y.reducedMotion));
+  cBtn.classList.toggle('active', a11y.highContrast);
+  mBtn.classList.toggle('active', a11y.reducedMotion);
+}
+document.getElementById('a11y-contrast')!.addEventListener('click', () => {
+  a11y = { ...a11y, highContrast: !a11y.highContrast };
+  saveA11y(a11y); applyA11yPrefs();
+});
+document.getElementById('a11y-motion')!.addEventListener('click', () => {
+  a11y = { ...a11y, reducedMotion: !a11y.reducedMotion };
+  saveA11y(a11y); applyA11yPrefs();
+});
 let levelIndex = 0;
 let state: GameState = createGame(LEVELS[0]);
 let paused = false;
@@ -170,4 +198,5 @@ function frame(now: number) {
 }
 requestAnimationFrame(frame);
 
+applyA11yPrefs();
 showLevelSelect();
