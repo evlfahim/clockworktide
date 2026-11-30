@@ -1,0 +1,4 @@
+:root { color-scheme: dark; }
+body { margin: 0; font-family: system-ui, sans-serif; background: #101418; color: #e8e4d8; }
+.app { max-width: 720px; margin: 0 auto; padding: 4rem 1.5rem; text-align: center; }
+h1 { letter-spacing: 0.08em; text-transform: uppercase; }
