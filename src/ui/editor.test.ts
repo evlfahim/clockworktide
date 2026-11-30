@@ -103,3 +103,43 @@ describe('editor logic', () => {
     expect(res.ok).toBe(false);
   });
 });
+
+describe('downloadJson', () => {
+  it('creates and clicks an anchor with the level id', async () => {
+    const { downloadJson } = await import('./editorUI');
+    const clicks: string[] = [];
+    const created: { href: string; download: string }[] = [];
+    const origDoc = globalThis.document;
+    const origURL = globalThis.URL;
+    const origSetTimeout = globalThis.setTimeout;
+    const fakeAnchor = {
+      href: '',
+      download: '',
+      click() {
+        clicks.push(this.download);
+      },
+      remove() {},
+    };
+    (globalThis as unknown as Record<string, unknown>).document = {
+      createElement: () => fakeAnchor,
+      body: { appendChild: () => {} },
+    };
+    (globalThis as unknown as Record<string, unknown>).URL = {
+      createObjectURL: () => 'blob:fake',
+      revokeObjectURL: () => {},
+    };
+    (globalThis as unknown as Record<string, unknown>).setTimeout = (fn: () => void) => {
+      fn();
+      return 0;
+    };
+    try {
+      downloadJson('{"id":"x"}', 'my-level');
+      expect(clicks).toEqual(['my-level.json']);
+      expect(created).toEqual([]);
+    } finally {
+      (globalThis as unknown as Record<string, unknown>).document = origDoc;
+      (globalThis as unknown as Record<string, unknown>).URL = origURL;
+      (globalThis as unknown as Record<string, unknown>).setTimeout = origSetTimeout;
+    }
+  });
+});

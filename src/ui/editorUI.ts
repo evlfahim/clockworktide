@@ -13,6 +13,18 @@ import {
   type EditorTool,
 } from './editor';
 
+export function downloadJson(json: string, id: string): void {
+  const blob = new Blob([json], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `${id}.json`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
 export class EditorUI {
   private root: HTMLElement;
   private level: LevelDef;
@@ -68,7 +80,10 @@ export class EditorUI {
             <div id="ed-props" class="editor-props"><p class="muted">Click a gear or tide gate to edit it.</p></div>
             <h3>Export</h3>
             <textarea id="ed-json" class="editor-json" rows="10" readonly></textarea>
-            <button id="ed-copy" type="button">Copy JSON</button>
+            <div class="editor-export-actions">
+              <button id="ed-copy" type="button">Copy JSON</button>
+              <button id="ed-download" type="button">Download JSON</button>
+            </div>
             <h3>Import</h3>
             <textarea id="ed-import" class="editor-json" rows="6" placeholder="Paste level JSON here"></textarea>
             <button id="ed-load" type="button">Load level</button>
@@ -202,6 +217,9 @@ export class EditorUI {
       } catch {
         /* ignore */
       }
+    });
+    this.root.querySelector('#ed-download')!.addEventListener('click', () => {
+      downloadJson(this.jsonEl.value, this.level.id || 'level');
     });
     this.root.querySelector('#ed-load')!.addEventListener('click', () => {
       const res = parseLevel(this.importEl.value);

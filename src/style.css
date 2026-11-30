@@ -426,3 +426,11 @@ html.reduced-motion *::after {
   animation-duration: 0.001ms !important;
   transition-duration: 0.001ms !important;
 }
+.editor-export-actions {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.4rem;
+}
+.editor-export-actions button {
+  flex: 1;
+}
