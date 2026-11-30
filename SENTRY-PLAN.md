@@ -36,7 +36,7 @@ Core logic lives in src/engine (pure functions, no DOM); the UI is a thin shell.
 - [x] 4. Write unit tests for gear phase, tide cycle, movement, and win/lose edge cases
 - [x] 5. Build the game renderer: canvas grid, animated gears, tide overlay, countdown timer, and score HUD
 - [x] 6. Add keyboard/touch input, pause/reset, and localStorage best-time tracking
-- [ ] 7. Build the level editor: grid painter, gear/tide/goal placement, live preview, and JSON export/import
+- [x] 7. Build the level editor: grid painter, gear/tide/goal placement, live preview, and JSON export/import
 - [ ] 8. Add level progression and star ratings with a level select screen
 - [ ] 9. Add accessibility options: high-contrast theme and reduced-motion mode
 - [ ] 10. Add a demo level set (5-8 handcrafted levels) and a seed-based generator for extra levels
