@@ -32,7 +32,7 @@ Then open the printed URL. The app boots into the level select screen.
 - **Tide gates** block a tile while the tide is up. The gate opens for a fraction of its cycle (`openFraction`); time your move through the window.
 - **Countdown**: each level has a time limit. Reach the goal before it expires to win; otherwise you lose.
 - **Scoring**: time bonus (vs. par time), gear-efficiency bonus, and a 0–3 star rating per level. Best times are stored in `localStorage` and drive level unlocks (levels unlock in order).
-- **Controls**: arrow keys / WASD (or touch swipe/tap) to move, `P` to pause, `R` to reset. Pause and reset are also in the HUD.
+- **Controls**: arrow keys / WASD to move, or swipe on the canvas / tap the on-screen arrows. `P` (or Space) pauses, `R` resets. Pause and reset are also in the footer.
 - **Accessibility**: high-contrast theme and reduced-motion mode are toggled in the header (and respect `prefers-reduced-motion`).
 
 ## How to edit levels

@@ -47,6 +47,9 @@ canvas {
   display: block;
   border-radius: 8px;
   image-rendering: pixelated;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
 }
 .hud-panel {
   min-width: 200px;

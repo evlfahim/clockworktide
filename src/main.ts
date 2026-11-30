@@ -5,6 +5,7 @@ import { loadBest, saveBest } from './ui/storage';
 import { EditorUI } from './ui/editorUI';
 import { LEVELS, getLevel } from './ui/levels';
 import { renderLevelSelect } from './ui/levelSelect';
+import { createSwipeHandler } from './ui/swipe';
 import { loadA11y, saveA11y, applyA11y, effectiveReducedMotion, type A11yPrefs } from './ui/a11y';
 
 const app = document.querySelector<HTMLDivElement>('#app')!;
@@ -185,6 +186,17 @@ window.addEventListener('keydown', (e) => {
   e.preventDefault();
   move(dir);
 });
+
+const swipe = createSwipeHandler((dir) => move(dir));
+canvas.addEventListener('pointerdown', (e) => {
+  canvas.setPointerCapture?.(e.pointerId);
+  swipe.onPointerDown(e.clientX, e.clientY);
+});
+canvas.addEventListener('pointerup', (e) => {
+  swipe.onPointerUp(e.clientX, e.clientY);
+});
+canvas.addEventListener('pointercancel', () => swipe.onPointerCancel());
+canvas.addEventListener('pointerleave', () => swipe.onPointerCancel());
 
 document.querySelectorAll<HTMLButtonElement>('.touch-pad button[data-dir]').forEach((btn) => {
   btn.addEventListener('click', () => move(btn.dataset.dir as Direction));
