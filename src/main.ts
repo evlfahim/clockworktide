@@ -1,10 +1,9 @@
 import './style.css';
-import { createGame } from './engine';
+import { ENGINE_VERSION } from './engine';
 
-const game = createGame();
 document.querySelector<HTMLDivElement>('#app')!.innerHTML = `
   <main class="app">
     <h1>ClockworkTide</h1>
-    <p>Gears and tide cycles drive movement. Engine v${game.version} — status: ${game.status}.</p>
+    <p>Gears and tide cycles drive movement. Engine v${ENGINE_VERSION}.</p>
   </main>
 `;
